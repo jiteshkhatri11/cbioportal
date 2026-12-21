@@ -522,6 +522,8 @@ insert into clinical_sample (internal_id,attr_id,attr_value) values (15,'subtype
 insert into clinical_sample (internal_id,attr_id,attr_value) values (16,'subtype','Luminal B');
 insert into clinical_sample (internal_id,attr_id,attr_value) values (17,'subtype','HER2+');
 insert into clinical_sample (internal_id,attr_id,attr_value) values (19,'subtype','');
+insert into clinical_sample (internal_id,attr_id,attr_value) values (1,'subtype','Leak Check');
+insert into clinical_sample (internal_id,attr_id,attr_value) values (18,'subtype','Selected Sample');
 
 insert into clinical_attribute_meta (attr_id,display_name,description,datatype,patient_attribute,priority,cancer_study_id) values ('retrospective_collection','tissue retrospective collection indicator','text indicator for the time frame of tissue procurement,indicating that the tissue was obtained and stored prior to the initiation of the project.','string',1,'1',1);
 insert into clinical_attribute_meta (attr_id,display_name,description,datatype,patient_attribute,priority,cancer_study_id) values ('prospective_collection','tissue prospective collection indicator','text indicator for the time frame of tissue procurement,indicating that the tissue was procured in parallel to the project.','string',1,'1',1);

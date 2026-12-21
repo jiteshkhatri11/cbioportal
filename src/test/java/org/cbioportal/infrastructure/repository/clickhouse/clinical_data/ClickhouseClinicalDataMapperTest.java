@@ -624,4 +624,38 @@ public class ClickhouseClinicalDataMapperTest {
         1,
         findClinicalDataCount(subtypeCounts, "Triple Negative"));
   }
+
+  @Test
+  public void getConflictingAttributeCountsDoesNotLeakSampleLevelValues() {
+    SampleIdentifier selectedSample = new SampleIdentifier();
+    selectedSample.setStudyId(STUDY_ACC_TCGA);
+    selectedSample.setSampleId("tcga-a1-a0sb-02");
+
+    StudyViewFilter studyViewFilter = new StudyViewFilter();
+    studyViewFilter.setSampleIdentifiers(List.of(selectedSample));
+
+    var filteredClinicalDataCounts =
+        mapper.getClinicalDataCountsByStudyViewFilter(
+            StudyViewFilterFactory.make(studyViewFilter, null, List.of(STUDY_ACC_TCGA), null),
+            Collections.emptyList(),
+            Collections.emptyList(),
+            List.of("subtype"));
+
+    var subtypeCounts =
+        filteredClinicalDataCounts.stream()
+            .filter(c -> c.getAttributeId().equals("subtype"))
+            .findFirst()
+            .orElseThrow()
+            .getCounts();
+
+    assertEquals(
+        "Sample-level value from the sibling sample must not be counted",
+        0,
+        findClinicalDataCount(subtypeCounts, "Leak Check"));
+
+    assertEquals(
+        "Selected sample's own sample-level value must be counted",
+        1,
+        findClinicalDataCount(subtypeCounts, "Selected Sample"));
+  }
 }
