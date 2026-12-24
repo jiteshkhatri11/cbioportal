@@ -628,7 +628,7 @@ public class ClickhouseClinicalDataMapperTest {
   @Test
   public void getConflictingAttributeCountsDoesNotLeakSampleLevelValues() {
     SampleIdentifier selectedSample = new SampleIdentifier();
-    selectedSample.setStudyId(STUDY_ACC_TCGA);
+    selectedSample.setStudyId("study_tcga_pub");
     selectedSample.setSampleId("tcga-a1-a0sb-02");
 
     StudyViewFilter studyViewFilter = new StudyViewFilter();
@@ -636,7 +636,7 @@ public class ClickhouseClinicalDataMapperTest {
 
     var filteredClinicalDataCounts =
         mapper.getClinicalDataCountsByStudyViewFilter(
-            StudyViewFilterFactory.make(studyViewFilter, null, List.of(STUDY_ACC_TCGA), null),
+            StudyViewFilterFactory.make(studyViewFilter, null, List.of("study_tcga_pub"), null),
             Collections.emptyList(),
             Collections.emptyList(),
             List.of("subtype"));
